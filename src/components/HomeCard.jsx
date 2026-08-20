@@ -1,7 +1,9 @@
 import {
   FaArrowRight,
+  FaBookOpen,
   FaBuilding,
   FaDraftingCompass,
+  FaEnvelope,
   FaFileContract,
   FaHardHat,
   FaHome,
@@ -44,7 +46,7 @@ function HomeCard() {
             <a href="#contact">
               <button className="flex items-center gap-3 rounded-xl bg-blue-500 px-8 py-4 font-semibold text-white transition hover:bg-blue-600">
                 Contact Us
-                <FaArrowRight />
+                <FaEnvelope />
               </button>
             </a>
 
@@ -58,6 +60,17 @@ function HomeCard() {
                 <FaArrowRight />
               </span>
             </Link>
+
+            <a
+              href="/NOMIK-LTD-BROCHURE.pdf"
+              className="flex items-center gap-3 rounded-xl bg-blue-500 px-8 py-4 font-semibold text-white transition hover:bg-blue-600"
+            >
+              View Our Brochure
+              <span>
+                {" "}
+                <FaBookOpen />
+              </span>
+            </a>
           </div>
 
           {/* Services */}

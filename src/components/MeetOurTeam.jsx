@@ -2,12 +2,32 @@ import { FaLinkedinIn, FaEnvelope, FaAward, FaLink } from "react-icons/fa";
 
 import team from "../data/teams";
 
+const contactOptions = [
+  {
+    key: "linkedin",
+    icon: FaLinkedinIn,
+    label: "LinkedIn",
+    external: true,
+  },
+  {
+    key: "email",
+    icon: FaEnvelope,
+    label: "Email",
+    external: false,
+  },
+  {
+    key: "website",
+    icon: FaLink,
+    label: "Website",
+    external: true,
+  },
+];
+
 function MeetOurTeam() {
   return (
     <section className="min-h-screen bg-gray-50 pt-32 pb-24">
       <div className="mx-auto max-w-7xl px-6">
         {/* Heading */}
-
         <div className="mb-20 text-center">
           <p className="font-semibold uppercase tracking-[0.3em] text-blue-500">
             Our Team
@@ -25,21 +45,22 @@ function MeetOurTeam() {
         </div>
 
         {/* Cards */}
-
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {team.map((member) => (
             <div
               key={member.name}
               className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-lg transition duration-500 hover:-translate-y-3 hover:shadow-2xl"
             >
-              <div className="overflow-hidden">
+              {/* Image */}
+              <div className="flex h-80 w-full items-center justify-center overflow-hidden bg-gray-100 p-4">
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="h-80 w-full object-cover transition duration-500 group-hover:scale-110"
+                  className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
                 />
               </div>
 
+              {/* Content */}
               <div className="flex flex-1 flex-col p-8">
                 <h2 className="text-2xl font-bold">{member.name}</h2>
 
@@ -49,6 +70,7 @@ function MeetOurTeam() {
 
                 <div className="mt-5 flex items-center gap-2 rounded-xl bg-blue-50 p-3">
                   <FaAward className="text-blue-500" />
+
                   <span className="text-sm font-medium">
                     {member.qualification}
                   </span>
@@ -58,28 +80,33 @@ function MeetOurTeam() {
                   {member.description}
                 </p>
 
-                <div className="mt-auto flex gap-4 pt-8">
-                  <a
-                    href="#"
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 transition hover:bg-blue-500 hover:text-white"
-                  >
-                    <FaLinkedinIn />
-                  </a>
+                {/* Contact section */}
+                {member.contacts && (
+                  <div className="mt-auto flex gap-4 pt-8">
+                    {contactOptions.map((contact) => {
+                      const url = member.contacts[contact.key];
 
-                  <a
-                    href="#"
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 transition hover:bg-blue-500 hover:text-white"
-                  >
-                    <FaEnvelope />
-                  </a>
+                      if (!url) return null;
 
-                  <a
-                    href="#"
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 transition hover:bg-blue-500 hover:text-white"
-                  >
-                    <FaLink />
-                  </a>
-                </div>
+                      const Icon = contact.icon;
+
+                      return (
+                        <a
+                          key={contact.key}
+                          href={url}
+                          target={contact.external ? "_blank" : undefined}
+                          rel={
+                            contact.external ? "noopener noreferrer" : undefined
+                          }
+                          aria-label={`${contact.label} - ${member.name}`}
+                          className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 text-blue-600 transition hover:bg-blue-500 hover:text-white"
+                        >
+                          <Icon />
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           ))}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
 import { FaBars, FaTimes, FaArrowRight } from "react-icons/fa";
+import nomikLogo from "../assets/images/nomik-logo.png";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
@@ -19,8 +20,14 @@ function Navbar() {
     <nav className="fixed top-0 left-0 z-50 w-full bg-white shadow-sm">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         {/* Logo */}
-        <Link to="/#home" className="text-2xl font-bold text-blue-500">
-          NOMIK LTD
+        <Link to="/#home" className="flex items-center gap-2">
+          <img
+            src={nomikLogo}
+            alt="Nomik Ltd"
+            className="h-32 w-auto object-contain"
+          />
+
+          {/* <span className="text-2xl font-bold text-blue-500">NOMIK LTD</span> */}
         </Link>
 
         {/* Desktop Navigation */}
