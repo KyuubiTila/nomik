@@ -17,14 +17,25 @@ function WorkArea({ eyebrow, title, intro, image, alt, caption, gallery = [], in
         </figure>
 
         {gallery.length > 0 && (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {gallery.map((item) => (
-              <figure key={item.caption}>
-                <img src={item.image} alt={item.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                <figcaption className="mt-3 text-xs text-ink/50">{item.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <section className="mt-16">
+            <p className="eyebrow">From design to delivery</p>
+            <h2 className="display mt-4 text-4xl">The work, stage by stage.</h2>
+            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {gallery.map((item, index) => (
+                <figure key={item.caption + index}>
+                  <div className="relative">
+                    <img src={item.image} alt={item.alt} loading="lazy" className="aspect-[4/3] w-full object-cover shadow-sm" />
+                    {item.stage && (
+                      <span className="absolute left-4 top-4 rounded-full bg-ink/80 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+                        {index + 1}. {item.stage}
+                      </span>
+                    )}
+                  </div>
+                  <figcaption className="mt-3 text-sm leading-6 text-ink/60">{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
         )}
 
         <div className="mt-16 grid gap-14 lg:grid-cols-2">

@@ -3,6 +3,7 @@ import { Routes, Route, Link } from "react-router-dom";
 import Home from "./pages/Home";
 import ProjectsPage from "./pages/Projects";
 import MeetUs from "./pages/MeetUs";
+import TeamMember from "./pages/TeamMember";
 import ScrollToHash from "./components/ScrollToHash";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -22,6 +23,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/meet-us" element={<MeetUs />} />
+        <Route path="/meet-us/:slug" element={<TeamMember />} />
         <Route
           path="/projects/design-portfolio"
           element={<DesignPortfolio />}
