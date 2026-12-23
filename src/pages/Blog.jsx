@@ -46,9 +46,6 @@ function Blog() {
                   <div>
                     <h2 className="display text-3xl leading-tight">{blog.title}</h2>
                     <p className="mt-3 max-w-3xl leading-7 text-ink/70">{blog.excerpt}</p>
-                    {blog.image && (
-                      <img src={blog.image} alt={blog.imageAlt || ""} loading="lazy" className="mt-6 aspect-[16/7] w-full max-w-3xl object-cover" />
-                    )}
                     <button
                       type="button"
                       aria-expanded={isOpen}

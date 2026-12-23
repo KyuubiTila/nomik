@@ -1,8 +1,3 @@
-import siteInterior from "../assets/images/site-suite-interior-instagram.jpg";
-import khalifaDesign from "../assets/images/project-khalifa-design-instagram.jpg";
-import loftBedroom from "../assets/images/loft-bedroom-behance.jpg";
-import duplexExterior from "../assets/images/duplex-exterior-behance.webp";
-import apartmentLiving from "../assets/images/apartment-living-behance.jpg";
 
 const blogs = [
   {
@@ -11,8 +6,6 @@ const blogs = [
     author: "Nomik Ltd",
     date: "December 22, 2026",
     readTime: "4 min read",
-    image: loftBedroom,
-    imageAlt: "Design view of a loft bedroom interior with warm lighting",
     excerpt:
       "A finish looks small on paper and large on site. This is how changing tiles, paint and fittings mid project quietly moves the budget and the programme.",
     content: [
@@ -30,8 +23,6 @@ const blogs = [
     author: "Nomik Ltd",
     date: "December 18, 2026",
     readTime: "4 min read",
-    image: siteInterior,
-    imageAlt: "Interior blockwork of a suite apartment under construction",
     excerpt:
       "Delayed payment is the quietest delay on any project. Nobody announces it, but the blocks stop arriving, the crew thins out, and trust starts to leak.",
     content: [
@@ -49,8 +40,6 @@ const blogs = [
     author: "Nomik Ltd",
     date: "December 15, 2026",
     readTime: "5 min read",
-    image: khalifaDesign,
-    imageAlt: "Design view of a 5 bedroom contemporary duplex",
     excerpt:
       "A client receives two prices for the same house and one is far cheaper. The gap usually lives in what each BOQ quietly left out.",
     content: [
@@ -68,8 +57,6 @@ const blogs = [
     author: "Nomik Ltd",
     date: "December 11, 2026",
     readTime: "4 min read",
-    image: duplexExterior,
-    imageAlt: "Design view of a modern duplex exterior with glass balcony",
     excerpt:
       "For Nigerians in the diaspora, building at home is an act of faith. Distance turns every small site problem into a big worry, unless reporting is done well.",
     content: [
@@ -87,8 +74,6 @@ const blogs = [
     author: "Nomik Ltd",
     date: "December 8, 2026",
     readTime: "4 min read",
-    image: apartmentLiving,
-    imageAlt: "Design view of a 2 bedroom apartment living room",
     excerpt:
       "Moving a wall on a drawing takes ten minutes. Moving it after blockwork, plumbing and wiring takes money, time and goodwill.",
     content: [
