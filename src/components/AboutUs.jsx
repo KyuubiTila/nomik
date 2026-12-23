@@ -1,6 +1,35 @@
 import { Link } from "react-router-dom";
-import mainImage from "../assets/images/project1.jpg";
-import sideImage from "../assets/images/site-suite-exterior-instagram.jpg";
+import khalifaImage from "../assets/images/project-khalifa-design-instagram.jpg";
+import siteImage from "../assets/images/site-suite-interior-instagram.jpg";
+import loftImage from "../assets/images/loft-bedroom-behance.jpg";
+import livingImage from "../assets/images/apartment-living-behance.jpg";
+
+const gallery = [
+  {
+    image: khalifaImage,
+    alt: "Design view of Project Khalifa, a 5 bedroom contemporary duplex by Nomik Ltd",
+    caption: "Design view, Project Khalifa 5 bedroom duplex.",
+    className: "aspect-[4/3]",
+  },
+  {
+    image: siteImage,
+    alt: "Interior blockwork of a suite apartment under construction by Nomik Ltd",
+    caption: "On site, suite apartment blockwork, from our Instagram.",
+    className: "aspect-[4/5] sm:mt-12",
+  },
+  {
+    image: loftImage,
+    alt: "Design view of a loft bedroom interior with warm lighting by Nomik Ltd",
+    caption: "Design view, loft bedroom interior.",
+    className: "aspect-[4/5] sm:-mt-12",
+  },
+  {
+    image: livingImage,
+    alt: "Design view of a 2 bedroom apartment living room by Nomik Ltd",
+    caption: "Design view, apartment living room.",
+    className: "aspect-[4/3]",
+  },
+];
 
 const principles = [
   {
@@ -41,20 +70,18 @@ function About() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <figure>
-              <img src={mainImage} alt="3D design view of a living and dining room by Nomik Ltd" loading="lazy" className="aspect-[4/3] w-full object-cover" />
-              <figcaption className="mt-3 text-xs text-ink/50">Design view, residential interior.</figcaption>
-            </figure>
-            <figure className="sm:mt-10">
-              <img src={sideImage} alt="Exterior blockwork of a suite apartment under construction by Nomik Ltd" loading="lazy" className="aspect-[4/3] w-full object-cover" />
-              <figcaption className="mt-3 text-xs text-ink/50">On site, suite apartment blockwork, from our Instagram.</figcaption>
-            </figure>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {gallery.map((item) => (
+              <figure key={item.caption}>
+                <img src={item.image} alt={item.alt} loading="lazy" className={`${item.className} w-full object-cover shadow-lg shadow-ink/10`} />
+                <figcaption className="mt-3 text-xs text-ink/50">{item.caption}</figcaption>
+              </figure>
+            ))}
           </div>
           <div className="mt-12 divide-y divide-line border-y border-line">
             {principles.map((item, index) => (
               <div key={item.title} className="grid gap-2 py-6 sm:grid-cols-[64px_1fr_1.4fr] sm:gap-6">
-                <span className="text-sm font-semibold text-brand">0{index + 1}</span>
+                <span className="text-sm font-bold text-accent">0{index + 1}</span>
                 <h3 className="font-semibold">{item.title}</h3>
                 <p className="leading-7 text-ink/70">{item.text}</p>
               </div>

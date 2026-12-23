@@ -26,7 +26,7 @@ function Blog() {
               placeholder="Cost, planning, interiors"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="mt-2 w-full border border-line px-4 py-3 outline-none focus:border-brand"
+              className="mt-2 w-full rounded-full border border-line px-5 py-3 outline-none focus:border-accent"
             />
           </div>
         </div>
@@ -38,18 +38,22 @@ function Blog() {
               <article key={blog.title} className="border-b border-line py-10">
                 <div className="grid gap-4 lg:grid-cols-[220px_1fr]">
                   <div className="text-sm text-ink/55">
-                    <p className="font-semibold uppercase tracking-[0.16em] text-brand">{blog.category}</p>
+                    <p className="font-semibold uppercase tracking-[0.16em] text-accent-dark">{blog.category}</p>
                     <p className="mt-2">{blog.date}</p>
                     <p>{blog.author}</p>
+                    {blog.readTime && <p className="mt-1">{blog.readTime}</p>}
                   </div>
                   <div>
                     <h2 className="display text-3xl leading-tight">{blog.title}</h2>
                     <p className="mt-3 max-w-3xl leading-7 text-ink/70">{blog.excerpt}</p>
+                    {blog.image && (
+                      <img src={blog.image} alt={blog.imageAlt || ""} loading="lazy" className="mt-6 aspect-[16/7] w-full max-w-3xl object-cover" />
+                    )}
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setExpanded(isOpen ? null : index)}
-                      className="mt-5 border-b border-brand pb-1 text-sm font-semibold text-brand"
+                      className="mt-5 border-b-2 border-accent pb-1 text-sm font-semibold text-accent-dark hover:text-brand"
                     >
                       {isOpen ? "Close article" : "Read article"}
                     </button>

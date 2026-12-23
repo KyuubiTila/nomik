@@ -3,10 +3,10 @@ import { site } from "../data/site";
 
 function HomeContactCard() {
   return (
-    <section id="contact" className="bg-ink py-20 text-white lg:py-24">
+    <section id="contact" className="bg-ink py-20 text-white lg:py-24" style={{ backgroundImage: "linear-gradient(120deg, #14202e 55%, #155a96)" }}>
       <div className="wrap grid items-center gap-10 lg:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue-300">Start a project</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-light">Start a project</p>
           <h2 className="display mt-5 text-4xl leading-tight sm:text-5xl">
             Send us the brief. We will price a defined scope.
           </h2>

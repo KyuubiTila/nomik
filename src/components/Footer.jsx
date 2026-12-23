@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
-import { FaInstagram } from "react-icons/fa";
+import { FaInstagram, FaXTwitter, FaTiktok, FaYoutube } from "react-icons/fa6";
 import nomikLogo from "../assets/images/nomik-logo.png";
 import { site } from "../data/site";
 
@@ -16,15 +16,24 @@ function Footer() {
             project management under one accountable team.
           </p>
           <p className="mt-4 text-sm text-white/50">{site.rc}</p>
-          <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Nomik Ltd on Instagram"
-            className="mt-6 inline-flex h-11 w-11 items-center justify-center border border-white/25 transition-colors hover:border-brand hover:bg-brand">
-            <FaInstagram />
-          </a>
-          {/* NEEDS-INFO: Facebook and LinkedIn icons return here once real company URLs are supplied in src/data/site.js. */}
+          <div className="mt-6 flex gap-3">
+            {[
+              { href: site.instagram, label: "Nomik Ltd on Instagram", Icon: FaInstagram },
+              { href: site.twitter, label: "Nomik Ltd on X, formerly Twitter", Icon: FaXTwitter },
+              { href: site.tiktok, label: "Nomik Ltd on TikTok", Icon: FaTiktok },
+              { href: site.youtube, label: "Nomik Ltd on YouTube", Icon: FaYoutube },
+            ].map(({ href, label, Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-lg transition-colors hover:border-accent hover:bg-accent">
+                <Icon />
+              </a>
+            ))}
+          </div>
+          {/* NEEDS-INFO: Facebook and LinkedIn icons return here once real company URLs are supplied in src/data/site.js. Confirm the YouTube handle, youtube.com/@nomikltd returned 404 when checked on 23 December 2026. */}
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-white/60">Company</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-light">Company</h2>
           <ul className="mt-5 space-y-3 text-sm">
             <li><HashLink smooth to="/#about" className="text-white/80 hover:text-white">About</HashLink></li>
             <li><HashLink smooth to="/#services" className="text-white/80 hover:text-white">Services</HashLink></li>
@@ -36,7 +45,7 @@ function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-white/60">Services</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-light">Services</h2>
           <ul className="mt-5 space-y-3 text-sm text-white/80">
             <li>Architectural design and 3D</li>
             <li>Building construction</li>
@@ -48,7 +57,7 @@ function Footer() {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-white/60">Contact</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-light">Contact</h2>
           <address className="mt-5 space-y-3 text-sm not-italic leading-7 text-white/80">
             <p>{site.address}</p>
             <p><a href={site.phoneHref} className="hover:text-white">{site.phone}</a></p>

@@ -35,7 +35,7 @@ in the brochure only, it is not shown on the site.
     removed, Instagram @nomikltd is linked. Add URLs in src/data/site.js.
 11. Confirm the contact form inbox. The form still sends through the
     existing EmailJS service, test it after deploy, and confirm enquiries
-    land in akingbadetunde@nomikltd.com.
+    land in info@nomikltd.com.
 12. Company brochure PDF updated on 23 December 2026. The linked PDF
     now carries ₦4.1B+ and is compressed to 3.9MB for email.
 13. Hosting access for deployment, and GitHub push approval. SPA fallback

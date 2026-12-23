@@ -5,10 +5,13 @@ export const site = {
   rc: "RC 1855145",
   phone: "+234 701 319 1227",
   phoneHref: "tel:+2347013191227",
-  email: "akingbadetunde@nomikltd.com",
+  email: "info@nomikltd.com",
   address: "Aliu Eletu Close, Awoyaya, Lagos",
   area: "Lagos and Ogun State",
   instagram: "https://www.instagram.com/nomikltd/",
+  twitter: "https://x.com/nomikltd",
+  tiktok: "https://www.tiktok.com/@nomikltd",
+  youtube: "https://www.youtube.com/@nomikltd",
   // NEEDS-INFO: add real Facebook and LinkedIn company URLs here when available.
   // They are intentionally not shown on the site until then.
   facebook: "",

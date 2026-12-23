@@ -41,7 +41,7 @@ function WorkArea({ eyebrow, title, intro, image, alt, caption, gallery = [], in
             <ol className="mt-6 divide-y divide-line border-y border-line">
               {process.map((item, index) => (
                 <li key={item} className="flex gap-6 py-4 leading-7 text-ink/80">
-                  <span className="font-semibold text-brand">0{index + 1}</span>
+                  <span className="font-bold text-accent">0{index + 1}</span>
                   {item}
                 </li>
               ))}
@@ -49,10 +49,10 @@ function WorkArea({ eyebrow, title, intro, image, alt, caption, gallery = [], in
           </div>
         </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-6 bg-brand-soft px-8 py-10">
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-brand px-8 py-10 text-white">
           <div>
             <h2 className="display text-3xl">Have a scope in mind?</h2>
-            <p className="mt-2 text-ink/70">Send the drawings or a short brief, and we will price a defined package.</p>
+            <p className="mt-2 text-white/80">Send the drawings or a short brief, and we will price a defined package.</p>
           </div>
           <Link to="/contact" className="btn-primary">Discuss your project</Link>
         </div>

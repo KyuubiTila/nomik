@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { site } from "../data/site";
 
-const fieldClass = "w-full border border-line px-4 py-3 outline-none focus:border-brand";
+const fieldClass = "w-full rounded-xl border border-line px-4 py-3 outline-none focus:border-accent";
 
 function ContactUs() {
   const form = useRef();

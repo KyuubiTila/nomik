@@ -32,7 +32,7 @@ function MeetOurTeam() {
                 className="aspect-[4/5] w-full object-cover object-top"
               />
               <h2 className="display mt-5 text-xl">{member.name}</h2>
-              <p className="mt-1 text-sm font-semibold text-brand">{member.role}</p>
+              <p className="mt-1 text-sm font-semibold text-accent-dark">{member.role}</p>
               <p className="mt-1 text-sm text-ink/55">{member.qualification}</p>
               <p className="mt-3 text-sm leading-6 text-ink/70">{member.description}</p>
               {member.contacts && (
@@ -44,7 +44,7 @@ function MeetOurTeam() {
                     return (
                       <a key={contact.key} href={url} target="_blank" rel="noopener noreferrer"
                         aria-label={`${contact.label}, ${member.name}`}
-                        className="flex h-10 w-10 items-center justify-center border border-line text-ink/70 transition-colors hover:border-brand hover:bg-brand hover:text-white">
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink/70 transition-colors hover:border-accent hover:bg-accent hover:text-white">
                         <Icon />
                       </a>
                     );

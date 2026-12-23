@@ -6,17 +6,23 @@
   --color-brand-dark: #155a96;
   --color-brand-soft: #eaf2f9;
   --color-line: #dbe3ea;
+  --color-accent: #c25e10;
+  --color-accent-dark: #9a4a0c;
+  --color-accent-soft: #fdf0e1;
+  --color-accent-light: #f6b26b;
   --font-sans: "Helvetica Neue", Arial, ui-sans-system, system-ui, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body { @apply bg-white text-ink antialiased; font-family: var(--font-sans); }
-::selection { background: #1d6fb8; color: #fff; }
+::selection { background: #c25e10; color: #fff; }
+img { border-radius: 1.25rem; }
+img.no-round { border-radius: 0; }
 :focus-visible { outline: 2px solid #1d6fb8; outline-offset: 3px; }
 .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
-.eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-brand; }
+.eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-accent-dark; }
 .display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
 
-.btn-primary { @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-colors bg-brand text-white hover:bg-brand-dark; }
-.btn-outline { @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-colors border border-ink/30 text-ink hover:border-brand hover:text-brand; }
-.btn-light { @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-colors bg-white text-ink hover:bg-brand-soft; }
+.btn-primary { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors bg-brand text-white hover:bg-accent; }
+.btn-outline { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors border border-ink/30 text-ink hover:border-accent hover:text-accent-dark; }
+.btn-light { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors bg-accent text-white hover:bg-white hover:text-ink; }

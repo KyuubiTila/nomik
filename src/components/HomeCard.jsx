@@ -4,7 +4,7 @@ import { stats } from "../data/site";
 
 function HomeCard() {
   return (
-    <section id="home" className="pt-[72px]">
+    <section id="home" className="bg-brand-soft/50 pt-[72px]">
       <div className="wrap grid items-center gap-12 py-16 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-6">
           <p className="eyebrow">Nomik Ltd, RC 1855145, Awoyaya, Lagos</p>
@@ -36,12 +36,12 @@ function HomeCard() {
         </figure>
       </div>
 
-      <div className="border-y border-line bg-brand-soft/60">
+      <div className="bg-ink text-white">
         <dl className="wrap grid grid-cols-2 lg:grid-cols-5">
           {stats.map((stat) => (
-            <div key={stat.label} className="border-line px-2 py-8 odd:border-r lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
-              <dt className="order-2 mt-2 block text-sm leading-6 text-ink/65">{stat.label}</dt>
-              <dd className="display text-3xl text-brand-dark sm:text-4xl">{stat.value}</dd>
+            <div key={stat.label} className="border-white/15 px-2 py-8 odd:border-r lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
+              <dt className="order-2 mt-2 block text-sm leading-6 text-white/70">{stat.label}</dt>
+              <dd className="display text-3xl text-accent-light sm:text-4xl">{stat.value}</dd>
             </div>
           ))}
         </dl>
