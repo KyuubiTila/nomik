@@ -1,42 +1,33 @@
-import {
-  FaBuilding,
-  FaHome,
-  FaFileContract,
-  FaTools,
-  FaHandshake,
-} from "react-icons/fa";
-import { FaCompassDrafting } from "react-icons/fa6";
-
 const services = [
   {
-    icon: FaBuilding,
-    title: "Building Construction",
-    text: "Residential, commercial and industrial construction.",
+    title: "Architectural design and 3D",
+    text: "Concept design, working drawings and 3D views, so you can approve the building before construction starts.",
+    points: ["Concept and schematic design", "Working drawings", "3D views and walkthroughs"],
   },
   {
-    icon: FaHome,
-    title: "Renovation & Remodeling",
-    text: "Transforming existing buildings into modern spaces.",
+    title: "Building construction",
+    text: "Residential and commercial building works, from substructure to finishing, supervised on site every day.",
+    points: ["New builds", "Structural works", "Finishing and handover"],
   },
   {
-    icon: FaCompassDrafting,
-    title: "Architectural Design & Modeling",
-    text: "Innovative architectural solutions and 3D modeling.",
+    title: "Interior design and fit out",
+    text: "Interior design and fit out for homes, offices, shops and hospitality spaces, priced and delivered as one package.",
+    points: ["Space planning", "Materials and finishes", "Fit out and furnishing"],
   },
   {
-    icon: FaFileContract,
-    title: "Project Management",
-    text: "Planning, scheduling and execution.",
+    title: "Renovation and remodelling",
+    text: "Upgrades to existing buildings, from a single apartment to a full change of use, with a clear scope and price first.",
+    points: ["Condition assessment", "BOQ and cost plan", "Phased works"],
   },
   {
-    icon: FaHandshake,
-    title: "Consultation & Planning",
-    text: "Professional guidance from concept to completion.",
+    title: "Project management and consultancy",
+    text: "Planning, procurement, cost control and site supervision for clients who already have a design or a contractor.",
+    points: ["Programme and budget control", "Procurement support", "Site supervision and reporting"],
   },
   {
-    icon: FaTools,
-    title: "Maintenance Services",
-    text: "Keeping properties in excellent condition.",
+    title: "Facility maintenance",
+    text: "Planned and reactive maintenance that keeps completed buildings safe, presentable and in use.",
+    points: ["Planned maintenance", "Repairs and upgrades", "Facility readiness"],
   },
 ];
 

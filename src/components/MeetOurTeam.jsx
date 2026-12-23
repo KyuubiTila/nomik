@@ -1,118 +1,61 @@
-import { FaLinkedinIn, FaEnvelope, FaAward, FaLink } from "react-icons/fa";
-
+import { FaLinkedinIn, FaEnvelope, FaLink } from "react-icons/fa";
 import team from "../data/teams";
 
 const contactOptions = [
-  {
-    key: "linkedin",
-    icon: FaLinkedinIn,
-    label: "LinkedIn",
-    external: true,
-  },
-  {
-    key: "email",
-    icon: FaEnvelope,
-    label: "Email",
-    external: false,
-  },
-  {
-    key: "website",
-    icon: FaLink,
-    label: "Website",
-    external: true,
-  },
+  { key: "linkedin", icon: FaLinkedinIn, label: "LinkedIn" },
+  { key: "email", icon: FaEnvelope, label: "Contact" },
+  { key: "website", icon: FaLink, label: "Portfolio" },
 ];
 
 function MeetOurTeam() {
   return (
-    <section className="min-h-screen bg-gray-50 pt-32 pb-24">
-      <div className="mx-auto max-w-7xl px-6">
-        {/* Heading */}
-        <div className="mb-20 text-center">
-          <p className="font-semibold uppercase tracking-[0.3em] text-blue-500">
-            Our Team
-          </p>
-
-          <h1 className="mt-4 text-5xl font-bold">Meet Our Experts</h1>
-
-          <div className="mx-auto mt-4 h-1 w-20 rounded bg-blue-500"></div>
-
-          <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-gray-600">
-            Our success is driven by an experienced team of architects,
-            engineers, project managers and construction professionals committed
-            to delivering exceptional projects.
+    <main className="pb-24 pt-36 lg:pb-32">
+      <div className="wrap">
+        <p className="eyebrow">Our team</p>
+        <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
+          <h1 className="display max-w-2xl text-5xl leading-tight sm:text-6xl">
+            The people accountable for your project.
+          </h1>
+          <p className="max-w-md leading-7 text-ink/70">
+            Design, engineering, cost and operations leads who work as one
+            team across our Lagos and Ogun State projects.
           </p>
         </div>
 
-        {/* Cards */}
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((member) => (
-            <div
-              key={member.name}
-              className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-lg transition duration-500 hover:-translate-y-3 hover:shadow-2xl"
-            >
-              {/* Image */}
-              <div className="flex h-80 w-full items-center justify-center overflow-hidden bg-gray-100 p-4">
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
-                />
-              </div>
-
-              {/* Content */}
-              <div className="flex flex-1 flex-col p-8">
-                <h2 className="text-2xl font-bold">{member.name}</h2>
-
-                <p className="mt-2 font-semibold text-blue-500">
-                  {member.role}
-                </p>
-
-                <div className="mt-5 flex items-center gap-2 rounded-xl bg-blue-50 p-3">
-                  <FaAward className="text-blue-500" />
-
-                  <span className="text-sm font-medium">
-                    {member.qualification}
-                  </span>
+            <article key={member.name}>
+              <img
+                src={member.image}
+                alt={`Portrait of ${member.name}, ${member.role} at Nomik Ltd`}
+                loading="lazy"
+                className="aspect-[4/5] w-full object-cover object-top"
+              />
+              <h2 className="display mt-5 text-xl">{member.name}</h2>
+              <p className="mt-1 text-sm font-semibold text-brand">{member.role}</p>
+              <p className="mt-1 text-sm text-ink/55">{member.qualification}</p>
+              <p className="mt-3 text-sm leading-6 text-ink/70">{member.description}</p>
+              {member.contacts && (
+                <div className="mt-4 flex gap-2">
+                  {contactOptions.map((contact) => {
+                    const url = member.contacts[contact.key];
+                    if (!url) return null;
+                    const Icon = contact.icon;
+                    return (
+                      <a key={contact.key} href={url} target="_blank" rel="noopener noreferrer"
+                        aria-label={`${contact.label}, ${member.name}`}
+                        className="flex h-10 w-10 items-center justify-center border border-line text-ink/70 transition-colors hover:border-brand hover:bg-brand hover:text-white">
+                        <Icon />
+                      </a>
+                    );
+                  })}
                 </div>
-
-                <p className="mt-6 leading-7 text-gray-600">
-                  {member.description}
-                </p>
-
-                {/* Contact section */}
-                {member.contacts && (
-                  <div className="mt-auto flex gap-4 pt-8">
-                    {contactOptions.map((contact) => {
-                      const url = member.contacts[contact.key];
-
-                      if (!url) return null;
-
-                      const Icon = contact.icon;
-
-                      return (
-                        <a
-                          key={contact.key}
-                          href={url}
-                          target={contact.external ? "_blank" : undefined}
-                          rel={
-                            contact.external ? "noopener noreferrer" : undefined
-                          }
-                          aria-label={`${contact.label} - ${member.name}`}
-                          className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 text-blue-600 transition hover:bg-blue-500 hover:text-white"
-                        >
-                          <Icon />
-                        </a>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
+              )}
+            </article>
           ))}
         </div>
       </div>
-    </section>
+    </main>
   );
 }
 

@@ -1,123 +1,74 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
-import { FaBars, FaTimes, FaArrowRight } from "react-icons/fa";
+import { FaBars, FaTimes } from "react-icons/fa";
 import nomikLogo from "../assets/images/nomik-logo.png";
+
+const links = [
+  { name: "About", hash: "/#about" },
+  { name: "Services", hash: "/#services" },
+  { name: "Projects", route: "/projects" },
+  { name: "Team", route: "/meet-us" },
+  { name: "Insights", route: "/blog" },
+];
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-
-  const links = [
-    { name: "Home", hash: "/#home" },
-    { name: "About", hash: "/#about" },
-    { name: "Services", hash: "/#services" },
-    { name: "Projects", route: "/projects" },
-    { name: "Contact Us", route: "/contact" },
-    { name: "Blog", route: "/blog" },
-  ];
+  const linkClass = ({ isActive }) =>
+    `py-2 text-sm font-medium transition-colors ${isActive ? "text-brand" : "text-ink/80 hover:text-brand"}`;
 
   return (
-    <nav className="fixed top-0 left-0 z-50 w-full bg-white shadow-sm">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-        {/* Logo */}
-        <Link to="/#home" className="flex items-center gap-2">
-          <img
-            src={nomikLogo}
-            alt="Nomik Ltd"
-            className="h-32 w-auto object-contain"
-          />
-
-          {/* <span className="text-2xl font-bold text-blue-500">NOMIK LTD</span> */}
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
+      <div className="wrap flex h-[72px] items-center justify-between gap-6">
+        <Link to="/" aria-label="Nomik Ltd, home" className="shrink-0">
+          <img src={nomikLogo} alt="Nomik Ltd" className="h-14 w-auto object-contain" />
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden items-center gap-10 md:flex">
-          <ul className="flex items-center gap-10">
-            {links.map((link) => (
-              <li key={link.name}>
-                {link.route ? (
-                  <NavLink
-                    to={link.route}
-                    className={({ isActive }) =>
-                      `border-b-2 pb-1 font-medium transition-all duration-300 ${
-                        isActive
-                          ? "border-blue-500 text-blue-500"
-                          : "border-transparent text-gray-700 hover:border-blue-400 hover:text-blue-400"
-                      }`
-                    }
-                  >
-                    {link.name}
-                  </NavLink>
-                ) : (
-                  <HashLink
-                    smooth
-                    to={link.hash}
-                    className="border-b-2 border-transparent pb-1 font-medium text-gray-700 transition-all duration-300 hover:border-blue-400 hover:text-blue-400"
-                  >
-                    {link.name}
-                  </HashLink>
-                )}
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+          {links.map((link) =>
+            link.route ? (
+              <NavLink key={link.name} to={link.route} className={linkClass}>
+                {link.name}
+              </NavLink>
+            ) : (
+              <HashLink key={link.name} smooth to={link.hash} className="py-2 text-sm font-medium text-ink/80 transition-colors hover:text-brand">
+                {link.name}
+              </HashLink>
+            ),
+          )}
+          <Link to="/contact" className="btn-primary">Start a project</Link>
+        </nav>
 
-          <HashLink
-            smooth
-            to="/meet-us"
-            className="flex items-center gap-2 rounded-lg bg-blue-500 px-6 py-3 font-semibold text-white transition duration-300 hover:bg-blue-600 hover:shadow-lg"
-          >
-            MEET OUR TEAM
-            <FaArrowRight className="text-sm" />
-          </HashLink>
-        </div>
-
-        {/* Mobile Menu Button */}
         <button
+          type="button"
           onClick={() => setOpen(!open)}
-          className="text-2xl text-gray-700 md:hidden"
+          aria-expanded={open}
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="flex h-11 w-11 items-center justify-center text-xl text-ink lg:hidden"
         >
           {open ? <FaTimes /> : <FaBars />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {open && (
-        <div className="space-y-4 bg-white px-6 py-6 shadow-lg md:hidden">
-          {links.map((link) =>
-            link.route ? (
-              <NavLink
-                key={link.name}
-                to={link.route}
-                onClick={() => setOpen(false)}
-                className="block font-medium text-gray-700 transition hover:text-blue-500"
-              >
-                {link.name}
-              </NavLink>
-            ) : (
-              <HashLink
-                key={link.name}
-                smooth
-                to={link.hash}
-                onClick={() => setOpen(false)}
-                className="block font-medium text-gray-700 transition hover:text-blue-500"
-              >
-                {link.name}
-              </HashLink>
-            ),
-          )}
-
-          <HashLink
-            smooth
-            to="/meet-us"
-            onClick={() => setOpen(false)}
-            className="flex items-center justify-center gap-2 rounded-lg bg-blue-500 px-6 py-3 font-semibold text-white transition hover:bg-blue-600"
-          >
-            MEET OUR TEAM
-            <FaArrowRight />
-          </HashLink>
-        </div>
+        <nav aria-label="Mobile" className="border-t border-line bg-white lg:hidden">
+          <div className="wrap flex flex-col py-4">
+            {links.map((link) =>
+              link.route ? (
+                <NavLink key={link.name} to={link.route} onClick={() => setOpen(false)} className="border-b border-line py-4 text-base font-medium last:border-0">
+                  {link.name}
+                </NavLink>
+              ) : (
+                <HashLink key={link.name} smooth to={link.hash} onClick={() => setOpen(false)} className="border-b border-line py-4 text-base font-medium last:border-0">
+                  {link.name}
+                </HashLink>
+              ),
+            )}
+            <Link to="/contact" onClick={() => setOpen(false)} className="btn-primary mt-4">Start a project</Link>
+          </div>
+        </nav>
       )}
-    </nav>
+    </header>
   );
 }
 

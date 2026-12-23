@@ -3,25 +3,22 @@ import projects from "../data/projects";
 
 function Projects() {
   return (
-    <section id="projects" className=" py-24">
-      <div className="mx-auto max-w-7xl px-8">
-        <div className="mb-20 text-center">
-          <p className="font-semibold uppercase tracking-[0.3em] text-blue-500">
-            Our Portfolio
+    <section id="projects" className="pb-24 pt-36 lg:pb-32">
+      <div className="wrap">
+        <p className="eyebrow">Projects and work areas</p>
+        <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
+          <h1 className="display max-w-2xl text-5xl leading-tight sm:text-6xl">
+            Selected work, by service.
+          </h1>
+          <p className="max-w-md leading-7 text-ink/70">
+            A view of the design and delivery work we take on across Lagos
+            and Ogun State. Ask us for the company profile and portfolio for
+            project references relevant to your scope.
           </p>
-
-          <h2 className="mt-4 text-5xl font-bold">Featured Projects</h2>
-
-          <div className="mx-auto mt-4 h-1 w-20 rounded bg-blue-500"></div>
         </div>
-
-        <div className="space-y-32">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              reverse={index % 2 !== 0}
-            />
+        <div className="mt-16 grid gap-x-10 gap-y-16 md:grid-cols-2">
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </div>

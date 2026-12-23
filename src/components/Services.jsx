@@ -1,49 +1,42 @@
+import { Link } from "react-router-dom";
 import services from "../data/services";
 
 function Services() {
   return (
-    <section
-      id="services"
-
-      className="relative overflow-hidden bg-linear-to-br from-slate-50 via-white to-blue-50 py-24"
-    >
-      {/* Background Blur */}
-      <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-blue-100 blur-3xl opacity-50"></div>
-      <div className="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-sky-100 blur-3xl opacity-40"></div>
-      
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-16 text-center">
-          <p className="font-semibold uppercase tracking-[0.3em] text-blue-500">
-            Our Services
+    <section id="services" className="border-t border-line bg-slate-50 py-20 lg:py-28">
+      <div className="wrap">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow">Services</p>
+            <h2 className="display mt-5 max-w-2xl text-4xl leading-tight sm:text-5xl">
+              What we can take off your desk.
+            </h2>
+          </div>
+          <p className="max-w-md leading-7 text-ink/70">
+            Engage one service or the full package. Every engagement starts
+            with a defined scope and a price you can review.
           </p>
-
-          <h2 className="mt-4 text-5xl font-bold">What We Do</h2>
-
-          <div className="mx-auto mt-4 h-1 w-40 rounded bg-blue-500" />
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => {
-            const Icon = service.icon;
-
-            return (
-              <div
-                key={service.title}
-                className="group rounded-2xl bg-white p-10 shadow-sm transition duration-300 hover:-translate-y-3 hover:shadow-xl"
-              >
-                <Icon className="mb-8 text-5xl text-blue-500 transition group-hover:scale-110" />
-
-                <h3 className="mb-4 text-2xl font-bold">{service.title}</h3>
-
-                <p className="leading-7 text-gray-600">{service.text}</p>
-
-                <button className="mt-8 text-3xl text-blue-500 transition group-hover:translate-x-2">
-                  →
-                </button>
-              </div>
-            );
-          })}
+        <div className="mt-14 grid border-t border-line md:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, index) => (
+            <article key={service.title} className="border-b border-line py-9 md:px-8 md:first:pl-0 lg:[&:nth-child(3n+1)]:pl-0">
+              <p className="text-sm font-semibold text-brand">0{index + 1}</p>
+              <h3 className="display mt-4 text-2xl">{service.title}</h3>
+              <p className="mt-3 leading-7 text-ink/70">{service.text}</p>
+              <ul className="mt-5 space-y-2 text-sm text-ink/80">
+                {service.points.map((point) => (
+                  <li key={point} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[9px] h-px w-4 shrink-0 bg-brand" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
+
+        <Link to="/contact" className="btn-primary mt-12">Request a scope and price</Link>
       </div>
     </section>
   );

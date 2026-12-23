@@ -1,41 +1,32 @@
-import { FaArrowRight } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
-function ProjectCard({ project, reverse }) {
+function ProjectCard({ project }) {
   return (
-    <div
-      className={`grid items-center gap-16 lg:grid-cols-2 ${
-        reverse ? "lg:[&>*:first-child]:order-2" : ""
-      }`}
-    >
-      <div className="overflow-hidden rounded-3xl">
+    <article className="group">
+      <Link to={project.link} className="block overflow-hidden">
         <img
-          href={project.link}
-          className="inline-flex items-center gap-3 border-b-2 border-black pb-1 font-semibold transition hover:text-blue-500 hover:border-blue-500"
-
           src={project.image}
-          alt={project.title}
-          className="h-125 w-full object-cover transition duration-500 hover:scale-105"
+          alt={project.alt}
+          loading="lazy"
+          className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
+      </Link>
+      {project.caption && (
+        <p className="mt-3 text-xs text-ink/50">{project.caption}</p>
+      )}
+      <div className="mt-6 flex gap-6">
+        <span className="text-sm font-semibold text-brand">{project.id}</span>
+        <div>
+          <h3 className="display text-2xl">
+            <Link to={project.link} className="hover:text-brand">{project.title}</Link>
+          </h3>
+          <p className="mt-2 max-w-xl leading-7 text-ink/70">{project.summary}</p>
+          <Link to={project.link} className="mt-4 inline-block border-b border-brand pb-1 text-sm font-semibold text-brand">
+            View this work
+          </Link>
+        </div>
       </div>
-
-      {/* Content */}
-      <div className="relative">
-        <span className="absolute -left-2 -top-15 text-6xl font-black text-blue-400">
-          {project.id}
-        </span>
-
-        <h3 className="mb-2 text-5xl font-bold">{project.title}</h3>
-
-        <Link
-          to={project.link}
-          className="inline-flex items-center mt-2 gap-3 border-b-2 border-black pb-1 font-semibold transition hover:text-blue-500 hover:border-blue-500"
-        >
-          EXPLORE PROJECT
-          <FaArrowRight />
-        </Link>
-      </div>
-    </div>
+    </article>
   );
 }
 

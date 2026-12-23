@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+@theme {
+  --color-ink: #14202e;
+  --color-brand: #1d6fb8;
+  --color-brand-dark: #155a96;
+  --color-brand-soft: #eaf2f9;
+  --color-line: #dbe3ea;
+  --font-sans: "Helvetica Neue", Arial, ui-sans-system, system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
 }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { @apply bg-white text-ink antialiased; font-family: var(--font-sans); }
+::selection { background: #1d6fb8; color: #fff; }
+:focus-visible { outline: 2px solid #1d6fb8; outline-offset: 3px; }
+.wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+.eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-brand; }
+.display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
+
+.btn-primary { @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-colors bg-brand text-white hover:bg-brand-dark; }
+.btn-outline { @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-colors border border-ink/30 text-ink hover:border-brand hover:text-brand; }
+.btn-light { @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-colors bg-white text-ink hover:bg-brand-soft; }

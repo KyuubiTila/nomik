@@ -1,12 +1,9 @@
-import heroImage from "../assets/images/nomik-logo.png";
-
 const blogs = [
   {
     title: "Top Construction Trends Shaping Nigeria in 2026",
     category: "Construction",
     author: "Nomik Ltd",
     date: "August 5, 2026",
-    image: heroImage,
     excerpt:
       "Nigeria's construction sector is entering a new phase shaped by technology, efficiency, sustainability, and smarter project delivery.",
     content: [
@@ -23,7 +20,6 @@ const blogs = [
     category: "Interior Design",
     author: "Nomik Ltd",
     date: "July 28, 2026",
-    image: heroImage,
     excerpt:
       "Luxury interiors are not defined by expensive materials alone. Proportion, lighting, functionality, and carefully selected details create the real sense of quality.",
     content: [
@@ -41,7 +37,6 @@ const blogs = [
     category: "Project Management",
     author: "Nomik Ltd",
     date: "July 15, 2026",
-    image: heroImage,
     excerpt:
       "Successful construction projects depend on more than good design. Strong planning, communication, cost control, and proactive risk management are equally important.",
     content: [
@@ -59,7 +54,6 @@ const blogs = [
     category: "Real Estate",
     author: "Nomik Ltd",
     date: "July 2, 2026",
-    image: heroImage,
     excerpt:
       "Lagos remains one of Nigeria's most active property markets, but successful investment requires careful research, location analysis, and a clear understanding of demand.",
     content: [
@@ -77,7 +71,6 @@ const blogs = [
     category: "Project Planning",
     author: "Nomik Ltd",
     date: "June 24, 2026",
-    image: heroImage,
     excerpt:
       "Many project problems begin before the first block is laid. Proper planning, design coordination, budgeting, and procurement can determine how smoothly construction progresses.",
     content: [
@@ -94,7 +87,6 @@ const blogs = [
     category: "Construction",
     author: "Nomik Ltd",
     date: "June 17, 2026",
-    image: heroImage,
     excerpt:
       "Construction delays rarely happen overnight. Poor sequencing, weak procurement planning, unclear responsibilities, and late decisions can quietly increase project costs.",
     content: [
@@ -112,7 +104,6 @@ const blogs = [
     category: "Technology",
     author: "Nomik Ltd",
     date: "June 10, 2026",
-    image: heroImage,
     excerpt:
       "Building Information Modelling is moving beyond visualization to become an important tool for design coordination, project planning, and construction management.",
     content: [
@@ -129,7 +120,6 @@ const blogs = [
     category: "Architecture",
     author: "Nomik Ltd",
     date: "June 3, 2026",
-    image: heroImage,
     excerpt:
       "A successful commercial building must do more than look impressive. It needs to support the people, businesses, and activities that occupy it.",
     content: [
@@ -146,7 +136,6 @@ const blogs = [
     category: "Development",
     author: "Nomik Ltd",
     date: "May 27, 2026",
-    image: heroImage,
     excerpt:
       "Understanding the development process helps clients make better decisions and remain confident from the first design conversation to project completion.",
     content: [
@@ -164,7 +153,6 @@ const blogs = [
     category: "Construction",
     author: "Nomik Ltd",
     date: "May 20, 2026",
-    image: heroImage,
     excerpt:
       "The cheapest material is not always the most economical choice. Durability, maintenance, performance, availability, and lifecycle costs should all influence material selection.",
     content: [
@@ -182,7 +170,6 @@ const blogs = [
     category: "Cost Management",
     author: "Nomik Ltd",
     date: "May 13, 2026",
-    image: heroImage,
     excerpt:
       "A project budget should not sit in a spreadsheet. Effective cost control requires continuous monitoring from design and procurement through construction and completion.",
     content: [
@@ -199,7 +186,6 @@ const blogs = [
     category: "Real Estate",
     author: "Nomik Ltd",
     date: "May 6, 2026",
-    image: heroImage,
     excerpt:
       "Property value is influenced by much more than location. Design quality, functionality, infrastructure, market demand, and long-term performance all matter.",
     content: [
@@ -217,7 +203,6 @@ const blogs = [
     category: "Industry Insights",
     author: "Nomik Ltd",
     date: "April 29, 2026",
-    image: heroImage,
     excerpt:
       "Great buildings are rarely created by one discipline. Architects, engineers, project managers, surveyors, contractors, and specialists must work together toward the same outcome.",
     content: [
