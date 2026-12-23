@@ -3,7 +3,7 @@ import services from "../data/services";
 
 function Services() {
   return (
-    <section id="services" className="border-t border-line bg-accent-soft/60 py-20 lg:py-28">
+    <section id="services" className="border-t border-line bg-brand-soft/50 py-20 lg:py-28">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
