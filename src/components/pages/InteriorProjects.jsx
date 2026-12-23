@@ -2,12 +2,18 @@ import WorkArea from "../WorkArea";
 import image from "../../assets/images/project1.jpg";
 import livingDining from "../../assets/images/project4.jpg";
 import dust from "../../assets/images/interior-dust-and-dreams-living-design-instagram.jpg";
-import apartmentLiving from "../../assets/images/apartment-living-behance.jpg";
-import livingTv from "../../assets/images/interior-apartment-living-tv-behance.webp";
-import kitchen from "../../assets/images/interior-apartment-kitchen-living-behance.webp";
-import bedroom from "../../assets/images/interior-apartment-bedroom-wardrobe-behance.webp";
-import dressing from "../../assets/images/interior-loft-dressing-desk-behance.webp";
-import loft from "../../assets/images/loft-bedroom-behance.jpg";
+const apartmentModules = import.meta.glob("../../assets/images/behance-apartment/*.webp", { eager: true, import: "default" });
+const loftModules = import.meta.glob("../../assets/images/behance-loft/*.webp", { eager: true, import: "default" });
+const apartmentImages = Object.keys(apartmentModules).sort().map((key, index) => ({
+  image: apartmentModules[key],
+  alt: `Design view ${index + 1} of the 2 bedroom apartment interior tour by Nomik Ltd`,
+  caption: `Design view, 2 bedroom apartment, view ${index + 1} of ${Object.keys(apartmentModules).length}, Behance portfolio.`,
+}));
+const loftImages = Object.keys(loftModules).sort().map((key, index) => ({
+  image: loftModules[key],
+  alt: `Design view ${index + 1} of the single loft bedroom interior by Nomik Ltd`,
+  caption: `Design view, loft bedroom, view ${index + 1} of ${Object.keys(loftModules).length}, Behance portfolio.`,
+}));
 
 function InteriorProjects() {
   return (
@@ -46,21 +52,13 @@ function InteriorProjects() {
           projects: [
             {
               name: "2 bedroom apartment",
-              note: "Behance project, Interior Design Tour for a 2 Bedroom Apartment.",
-              images: [
-                { image: apartmentLiving, alt: "Design view of a two bedroom apartment living room", caption: "Design view, two bedroom apartment living room, from our Behance portfolio." },
-                { image: livingTv, alt: "Design view of a two bedroom apartment living room with TV wall and kitchen behind", caption: "Design view, two bedroom apartment living area, Behance portfolio." },
-                { image: kitchen, alt: "Design view from a kitchen island looking into an apartment living area", caption: "Design view, two bedroom apartment kitchen and living area, Behance portfolio." },
-                { image: bedroom, alt: "Design view of an apartment bedroom with fitted wardrobes and lit headboard panels", caption: "Design view, two bedroom apartment bedroom with fitted wardrobes, Behance portfolio." },
-              ],
+              note: "Full Behance project, Interior Design Tour for a 2 Bedroom Apartment, every image in the gallery.",
+              images: apartmentImages,
             },
             {
               name: "Loft bedroom",
-              note: "Behance project, Interior Design for a Single Loft Bedroom.",
-              images: [
-                { image: loft, alt: "3D design view of a loft bedroom interior", caption: "Design view, loft bedroom, from our Behance portfolio." },
-                { image: dressing, alt: "Design view of a loft dressing desk with round mirror and pendant lights", caption: "Design view, loft bedroom dressing area and lighting detail, Behance portfolio." },
-              ],
+              note: "Full Behance project, Interior Design for a Single Loft Bedroom, every image in the gallery.",
+              images: loftImages,
             },
           ],
         },

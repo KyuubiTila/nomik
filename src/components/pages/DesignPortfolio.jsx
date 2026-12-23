@@ -8,8 +8,18 @@ import lounge from "../../assets/images/hospitality-lounge-interior-design-insta
 import clearance from "../../assets/images/hospitality-lifestyle-center-site-clearance-instagram.jpg";
 import duplex from "../../assets/images/duplex-exterior-behance.webp";
 import apartment from "../../assets/images/homes-apartment-exterior-behance.webp";
-import loft from "../../assets/images/loft-bedroom-behance.jpg";
-import apartmentLiving from "../../assets/images/apartment-living-behance.jpg";
+const apartmentModules = import.meta.glob("../../assets/images/behance-apartment/*.webp", { eager: true, import: "default" });
+const loftModules = import.meta.glob("../../assets/images/behance-loft/*.webp", { eager: true, import: "default" });
+const apartmentImages = Object.keys(apartmentModules).sort().map((key, index) => ({
+  image: apartmentModules[key],
+  alt: `Design view ${index + 1} of the 2 bedroom apartment interior tour by Nomik Ltd`,
+  caption: `Design view, 2 bedroom apartment, view ${index + 1} of ${Object.keys(apartmentModules).length}, Behance portfolio.`,
+}));
+const loftImages = Object.keys(loftModules).sort().map((key, index) => ({
+  image: loftModules[key],
+  alt: `Design view ${index + 1} of the single loft bedroom interior by Nomik Ltd`,
+  caption: `Design view, loft bedroom, view ${index + 1} of ${Object.keys(loftModules).length}, Behance portfolio.`,
+}));
 
 function DesignPortfolio() {
   return (
@@ -27,19 +37,19 @@ function DesignPortfolio() {
           projects: [
             {
               name: "The Lifestyle Center",
-              note: "Outdoor seating design views, from our Instagram.",
+              note: "The story starts with the design, outdoor seating and walkway. The site start is under the On site tab.",
               images: [
-                { image: seating, alt: "Design view of The Lifestyle Center outdoor seating with pergola and tables", caption: "Design view, The Lifestyle Center outdoor seating." },
-                { image: walkway, alt: "Design view down The Lifestyle Center seating walkway under a pergola", caption: "Design view, The Lifestyle Center seating walkway." },
+                { image: seating, alt: "Design view of The Lifestyle Center outdoor seating with pergola and tables", caption: "Stage 1, design. The Lifestyle Center outdoor seating." },
+                { image: walkway, alt: "Design view down The Lifestyle Center seating walkway under a pergola", caption: "Stage 1, design. The Lifestyle Center seating walkway." },
               ],
             },
             {
               name: "Project Alinco",
-              note: "Bar, lounge and courtyard design views.",
+              note: "The story starts with the design, exterior, courtyard and lounge. Site progress is on the Construction page.",
               images: [
-                { image: alinco, alt: "Exterior visualisation of Project Alinco bar and lounge building", caption: "Design view, Project Alinco exterior visualisation, from our Instagram." },
-                { image: alincoCourt, alt: "Design view of the Project Alinco courtyard and open bar area", caption: "Design view, Project Alinco courtyard and open bar." },
-                { image: image, alt: "3D design view of an outdoor bar and lounge area", caption: "Design view, outdoor bar and lounge." },
+                { image: alinco, alt: "Exterior visualisation of Project Alinco bar and lounge building", caption: "Stage 1, design. Project Alinco exterior visualisation, from our Instagram." },
+                { image: alincoCourt, alt: "Design view of the Project Alinco courtyard and open bar area", caption: "Stage 1, design. Project Alinco courtyard and open bar." },
+                { image: image, alt: "3D design view of an outdoor bar and lounge area", caption: "Stage 1, design. Outdoor bar and lounge." },
               ],
             },
             {
@@ -71,17 +81,13 @@ function DesignPortfolio() {
             },
             {
               name: "Loft bedroom",
-              note: "Behance project, Interior Design for a Single Loft Bedroom.",
-              images: [
-                { image: loft, alt: "3D design view of a loft bedroom interior", caption: "Design view, loft bedroom, from our Behance portfolio." },
-              ],
+              note: "Full Behance project, every image in the gallery.",
+              images: loftImages,
             },
             {
               name: "2 bedroom apartment",
-              note: "Behance project, Interior Design Tour for a 2 Bedroom Apartment.",
-              images: [
-                { image: apartmentLiving, alt: "Design view of a two bedroom apartment living room", caption: "Design view, two bedroom apartment living room, from our Behance portfolio." },
-              ],
+              note: "Full Behance project, every image in the gallery.",
+              images: apartmentImages,
             },
           ],
         },
@@ -91,9 +97,9 @@ function DesignPortfolio() {
           projects: [
             {
               name: "The Lifestyle Center",
-              note: "The cleared plot before construction.",
+              note: "Stage 2 of the story, the cleared plot, posted with the design, before construction.",
               images: [
-                { image: clearance, alt: "Cleared and fenced plot posted with The Lifestyle Center design", caption: "On site, cleared plot posted with The Lifestyle Center design, from our Instagram." },
+                { image: clearance, alt: "Cleared and fenced plot posted with The Lifestyle Center design", caption: "Stage 2, on site. Cleared plot posted with The Lifestyle Center design, from our Instagram." },
               ],
             },
           ],

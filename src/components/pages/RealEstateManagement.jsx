@@ -25,9 +25,9 @@ function RealEstateManagement() {
           projects: [
             {
               name: "Project Khalifa",
-              note: "5 bedroom contemporary duplex design, from our Instagram.",
+              note: "The design story, a 5 bedroom contemporary duplex, from our Instagram. Site photographs will follow as the build progresses.",
               images: [
-                { image: khalifa, alt: "3D design view of Project Khalifa, a 5 bedroom contemporary duplex", caption: "Design view, Project Khalifa, 5 bedroom contemporary duplex." },
+                { image: khalifa, alt: "3D design view of Project Khalifa, a 5 bedroom contemporary duplex", caption: "Stage 1, design. Project Khalifa, 5 bedroom contemporary duplex." },
               ],
             },
             {
@@ -55,10 +55,10 @@ function RealEstateManagement() {
           projects: [
             {
               name: "Suite apartment",
-              note: "Blockwork stage photographs, from our Instagram.",
+              note: "The suite apartment story in sequence, exterior rising, then the interior corridor, from our Instagram tour.",
               images: [
-                { image: corridor, alt: "Unfinished blockwork corridor inside a suite apartment under construction", caption: "On site, suite apartment blockwork corridor." },
-                { image: suiteExterior, alt: "Exterior blockwork of a suite apartment under construction", caption: "On site, suite apartment exterior blockwork." },
+                { image: suiteExterior, alt: "Exterior blockwork of a suite apartment under construction", caption: "On site, suite apartment exterior rising at blockwork stage." },
+                { image: corridor, alt: "Unfinished blockwork corridor inside a suite apartment under construction", caption: "On site, suite apartment corridor at blockwork stage." },
               ],
             },
           ],

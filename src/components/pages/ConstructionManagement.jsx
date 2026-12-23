@@ -7,6 +7,7 @@ import exterior from "../../assets/images/site-suite-exterior-instagram.jpg";
 import supervision from "../../assets/images/workflow-construction-site-supervision-instagram.jpg";
 import pour from "../../assets/images/workflow-construction-concrete-mixer-pour-instagram.jpg";
 import landscaping from "../../assets/images/workflow-construction-alinco-landscaping-trench-instagram.jpg";
+import corridor from "../../assets/images/homes-suite-blockwork-corridor-instagram.jpg";
 
 function ConstructionManagement() {
   return (
@@ -24,18 +25,19 @@ function ConstructionManagement() {
           projects: [
             {
               name: "Project Alinco",
-              note: "Site photographs from the start of the build, from our Instagram.",
+              note: "Stage 2 of the story, after the design. Site start, from our Instagram. Finishing is under the Finishing tab.",
               images: [
-                { image: clearance, alt: "Cleared and graded plot with gravel and sand piles at the start of Project Alinco", caption: "On site, Project Alinco at the start, cleared and graded." },
-                { image: earthworks, alt: "Excavator and sand heaps during earthworks at Project Alinco", caption: "On site, Project Alinco earthworks at the start of the build." },
+                { image: clearance, alt: "Cleared and graded plot with gravel and sand piles at the start of Project Alinco", caption: "Stage 2, on site. Project Alinco at the start, cleared and graded." },
+                { image: earthworks, alt: "Excavator and sand heaps during earthworks at Project Alinco", caption: "Stage 2, on site. Project Alinco earthworks, shaping the ground for the build." },
               ],
             },
             {
               name: "Suite apartment",
-              note: "Blockwork stage, inside and out, from our Instagram.",
+              note: "The suite apartment story in sequence, exterior rising, interior spaces, then the corridor, from our Instagram tour.",
               images: [
-                { image: image, alt: "Blockwork interior of a suite apartment under construction", caption: "On site, suite apartment interior blockwork." },
-                { image: exterior, alt: "Exterior blockwork of a suite apartment under construction", caption: "On site, suite apartment exterior blockwork." },
+                { image: exterior, alt: "Exterior blockwork of a suite apartment under construction", caption: "On site, suite apartment exterior rising at blockwork stage." },
+                { image: image, alt: "Blockwork interior of a suite apartment under construction", caption: "On site, suite apartment interior spaces taking shape." },
+                { image: corridor, alt: "Unfinished blockwork corridor inside a suite apartment under construction", caption: "On site, suite apartment corridor at blockwork stage." },
               ],
             },
             {
@@ -55,9 +57,9 @@ function ConstructionManagement() {
           projects: [
             {
               name: "Project Alinco",
-              note: "External works at the finishing stage.",
+              note: "Stage 3 of the story, external works at the finishing stage.",
               images: [
-                { image: landscaping, alt: "Landscaping and drainage trench along the boundary fence at Project Alinco", caption: "Finishing, landscaping works at Project Alinco." },
+                { image: landscaping, alt: "Landscaping and drainage trench along the boundary fence at Project Alinco", caption: "Stage 3, finishing. Landscaping works at Project Alinco." },
               ],
             },
           ],

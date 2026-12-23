@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import khalifaImage from "../assets/images/project-khalifa-design-instagram.jpg";
-import siteImage from "../assets/images/site-suite-interior-instagram.jpg";
+import siteImage from "../assets/images/hospitality-lifestyle-center-seating-design-instagram.jpg";
 import loftImage from "../assets/images/loft-bedroom-behance.jpg";
 import livingImage from "../assets/images/apartment-living-behance.jpg";
 
@@ -13,8 +13,8 @@ const gallery = [
   },
   {
     image: siteImage,
-    alt: "Interior blockwork of a suite apartment under construction by Nomik Ltd",
-    caption: "On site, suite apartment blockwork, from our Instagram.",
+    alt: "Design view of The Lifestyle Center outdoor seating with pergola and tables by Nomik Ltd",
+    caption: "Design view, The Lifestyle Center outdoor seating.",
     className: "aspect-[4/5] sm:mt-12",
   },
   {
