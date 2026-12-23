@@ -29,7 +29,7 @@ function Footer() {
               </a>
             ))}
           </div>
-          {/* NEEDS-INFO: Facebook and LinkedIn icons return here once real company URLs are supplied in src/data/site.js. Confirm the YouTube handle, youtube.com/@nomikltd returned 404 when checked on 23 December 2026. */}
+          {/* NEEDS-INFO: Facebook and LinkedIn icons return here once real company URLs are supplied in src/data/site.js. */}
         </div>
 
         <nav aria-label="Footer">

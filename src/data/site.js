@@ -11,7 +11,7 @@ export const site = {
   instagram: "https://www.instagram.com/nomikltd/",
   twitter: "https://x.com/nomikltd",
   tiktok: "https://www.tiktok.com/@nomikltd",
-  youtube: "https://www.youtube.com/@nomikltd",
+  youtube: "https://www.youtube.com/@interiorswithtila",
   // NEEDS-INFO: add real Facebook and LinkedIn company URLs here when available.
   // They are intentionally not shown on the site until then.
   facebook: "",
